@@ -1,3 +1,14 @@
+// Alto real del encabezado fijo, para que las anclas no queden tapadas y el menú móvil cuelgue de él
+const siteHeader = document.querySelector('.site-header');
+function setHeaderHeight() {
+  if (siteHeader) {
+    document.documentElement.style.setProperty('--header-h', siteHeader.offsetHeight + 'px');
+  }
+}
+setHeaderHeight();
+window.addEventListener('resize', setHeaderHeight);
+window.addEventListener('load', setHeaderHeight);
+
 // Menú móvil
 const toggle = document.querySelector('.nav-toggle');
 const mobileNav = document.getElementById('main-nav-mobile');
